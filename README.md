@@ -173,3 +173,54 @@ flowchart TD
 - GTKWave waveform inspection.
  
 ---
+
+## 🛠️ Technology Stack
+ 
+| Technology         | Purpose                               |
+| :----------------- | :------------------------------------ |
+| Verilog-2001       | RTL hardware description              |
+| Visual Studio Code | Development environment               |
+| Icarus Verilog     | RTL compilation and simulation        |
+| GTKWave            | Digital waveform visualization        |
+| Git                | Version control                       |
+| GitHub             | Source code hosting and documentation |
+| Mermaid            | Architecture and workflow diagrams    |
+ 
+## 📁 Repository Structure
+ 
+<details>
+<summary><b>📂 Click to view the folder tree</b></summary>
+ 
+```text
+Verilog-Digital-Stopwatch-Timer/
+│
+├── docs/
+│   ├── architecture/
+│   ├── block-diagrams/
+│   └── simulation-evidence/
+│
+├── rtl/
+│   ├── clock/
+│   ├── stopwatch/
+│   ├── countdown/
+│   ├── lap/
+│   ├── control/
+│   └── display/
+│
+├── testbench/
+│   ├── clock/
+│   ├── stopwatch/
+│   ├── countdown/
+│   ├── lap/
+│   ├── control/
+│   └── display/
+│
+├── simulation/
+├── waveforms/
+│
+├── README.md
+└── .gitignore
+```
+ 
+</details>
+ 
