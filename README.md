@@ -224,3 +224,31 @@ Verilog-Digital-Stopwatch-Timer/
  
 </details>
  
+---
+
+## 🚀 Getting Started
+ 
+### Prerequisites
+ 
+Install the following tools:
+ 
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Icarus Verilog](https://steveicarus.github.io/iverilog/)
+- [GTKWave](https://gtkwave.sourceforge.net/)
+ 
+### Simulation
+ 
+The project will use Icarus Verilog for compilation and simulation.
+ 
+Example command:
+ 
+```bash
+iverilog -o simulation/output.vvp rtl/module.v testbench/tb_module.v
+vvp simulation/output.vvp
+gtkwave waveform.vcd
+```
+ 
+> [!IMPORTANT]
+> The commands above illustrate the intended workflow. Actual source paths and filenames will be added as modules are implemented.
+
+---
