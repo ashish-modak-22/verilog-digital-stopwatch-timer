@@ -252,3 +252,47 @@ gtkwave waveform.vcd
 > The commands above illustrate the intended workflow. Actual source paths and filenames will be added as modules are implemented.
 
 ---
+
+## 📈 Development Roadmap
+ 
+**Progress:** `██░░░░░░░░░░░` 2 of 13 milestones
+ 
+- [x] Repository initialization
+- [x] Project directory structure
+- [ ] System requirements and specifications
+- [ ] Detailed system architecture
+- [ ] Clock generation module
+- [ ] Stopwatch implementation
+- [ ] Countdown timer implementation
+- [ ] Lap capture implementation
+- [ ] Control unit and FSM
+- [ ] 7-segment display logic
+- [ ] Module-level verification
+- [ ] Complete system integration
+- [ ] Final verification and documentation
+ 
+## 🎯 Project Objectives
+ 
+1. Apply digital electronics concepts to a practical RTL design.
+2. Develop modular and reusable Verilog hardware components.
+3. Understand the integration of combinational and sequential circuits.
+4. Gain practical experience in RTL simulation and debugging.
+5. Develop systematic verification and documentation practices.
+ 
+## 🔮 Future Scope
+ 
+The current development scope is simulation-first and does not require physical FPGA hardware.
+ 
+The RTL design will follow FPGA-friendly coding practices so that physical implementation on a compatible FPGA development board can be explored in the future.
+ 
+---
+ 
+<p align="center">
+  <strong>Designed with Verilog HDL | Simulated with Icarus Verilog | Verified with GTKWave</strong>
+</p>
+ 
+<p align="center">
+  <em>Learning digital hardware design by building a complete system.</em>
+</p>
+
+ ---
