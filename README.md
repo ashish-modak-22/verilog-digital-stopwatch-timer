@@ -46,24 +46,67 @@ flowchart TB
     SW["Stopwatch Module"]
     CD["Countdown Module"]
     LAP["Lap Capture Module"]
+    CMP["Comparison & Control Logic"]
     DISP["Display Controller"]
     DEC["7-Segment Decoder"]
     OUT["Display Segment Outputs"]
     ALARM["Alarm Output"]
-
+ 
     INPUT --> CTRL
     CLK --> SW
     CLK --> CD
     CTRL --> SW
     CTRL --> CD
     SW --> LAP
+    SW --> CMP
+    CD --> CMP
     LAP --> DISP
-    SW --> DISP
-    CD --> DISP
-    CD --> ALARM
+    CMP --> DISP
+    CMP --> ALARM
     DISP --> DEC
     DEC --> OUT
 ```
+ 
+*Note: This is the preliminary architecture. Module interfaces and signal connections will be finalized during system design.*
 
 ---
 
+ 
+## 🧩 Design Modules
+ 
+The RTL implementation will be divided into independent modules.
+ 
+| Module             | Responsibility                               |
+| :----------------- | :------------------------------------------- |
+| Clock Divider      | Generate a slower timing enable signal       |
+| Stopwatch          | Maintain elapsed time                        |
+| Countdown Timer    | Maintain and decrement configured time       |
+| Lap Capture        | Store captured lap information               |
+| Control Unit       | Manage operating modes and transitions       |
+| Display Controller | Select digits and coordinate display updates |
+| 7-Segment Decoder  | Convert digit values into segment patterns   |
+ 
+## 🔄 Development & Verification Workflow
+ 
+Each module will be developed and verified independently before system integration.
+ 
+```mermaid
+flowchart TD
+    A["Module Specification"]
+    B["RTL Design<br/>(Verilog-2001)"]
+    C["Testbench Development"]
+    D["Compile with Icarus Verilog"]
+    E["Functional Simulation"]
+    F["Waveform Analysis<br/>(GTKWave)"]
+    G{"All Tests Passed?"}
+    H["Debug & Modify RTL"]
+    I["Module Verified"]
+    J["System Integration"]
+    K["Final System Verification"]
+ 
+    A --> B --> C --> D --> E --> F --> G
+    G -- No --> H --> D
+    G -- Yes --> I --> J --> K
+```
+
+---
