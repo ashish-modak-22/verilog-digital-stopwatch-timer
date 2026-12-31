@@ -31,3 +31,39 @@ The design will be developed, simulated, and verified using open-source simulati
 | 🔔 Alarm | Alert generation when countdown reaches zero |
 | 🔢 7-Segment Display | Digit decoding and display multiplexing |
 | 🎛️ Control Unit | FSM-based coordination of system operations |
+
+---
+
+## 🏗️ System Architecture
+
+### High-Level Architecture
+
+```mermaid
+flowchart TB
+    INPUT["User Control Inputs"]
+    CTRL["Control Unit<br/>(Finite State Machine)"]
+    CLK["Clock Divider"]
+    SW["Stopwatch Module"]
+    CD["Countdown Module"]
+    LAP["Lap Capture Module"]
+    DISP["Display Controller"]
+    DEC["7-Segment Decoder"]
+    OUT["Display Segment Outputs"]
+    ALARM["Alarm Output"]
+
+    INPUT --> CTRL
+    CLK --> SW
+    CLK --> CD
+    CTRL --> SW
+    CTRL --> CD
+    SW --> LAP
+    LAP --> DISP
+    SW --> DISP
+    CD --> DISP
+    CD --> ALARM
+    DISP --> DEC
+    DEC --> OUT
+```
+
+---
+
