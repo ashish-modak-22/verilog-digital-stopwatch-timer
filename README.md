@@ -23,21 +23,51 @@ The design will be developed, simulated, and verified using open-source simulati
 
 ## ✨ Planned Features
 
-| Feature | Description |
-|---|---|
-| ⏱️ Stopwatch | Start, pause, resume, and reset operations |
-| ⏳ Countdown Timer | Configurable countdown functionality |
-| 📍 Lap Capture | Capture and store lap values |
-| 🔔 Alarm | Alert generation when countdown reaches zero |
-| 🔢 7-Segment Display | Digit decoding and display multiplexing |
-| 🎛️ Control Unit | FSM-based coordination of system operations |
-
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <h3>⏱️</h3>
+      <b>Stopwatch</b><br/>
+      <sub>Start, pause, resume, and reset operations</sub>
+    </td>
+    <td align="center" width="33%">
+      <h3>⏳</h3>
+      <b>Countdown Timer</b><br/>
+      <sub>Configurable countdown functionality</sub>
+    </td>
+    <td align="center" width="33%">
+      <h3>📍</h3>
+      <b>Lap Capture</b><br/>
+      <sub>Capture and store lap values</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <h3>🔔</h3>
+      <b>Alarm</b><br/>
+      <sub>Alert generation when countdown reaches zero</sub>
+    </td>
+    <td align="center" width="33%">
+      <h3>🔢</h3>
+      <b>7-Segment Display</b><br/>
+      <sub>Digit decoding and display multiplexing</sub>
+    </td>
+    <td align="center" width="33%">
+      <h3>🎛️</h3>
+      <b>Control Unit</b><br/>
+      <sub>FSM-based coordination of system operations</sub>
+    </td>
+  </tr>
+</table>
+ 
 ---
 
 ## 🏗️ System Architecture
-
+ 
+The system will follow a modular architecture in which individual functional blocks communicate with the central control and display logic.
+ 
 ### High-Level Architecture
-
+ 
 ```mermaid
 flowchart TB
     INPUT["User Control Inputs"]
@@ -65,10 +95,22 @@ flowchart TB
     CMP --> ALARM
     DISP --> DEC
     DEC --> OUT
+ 
+    classDef io fill:#0ea5e9,stroke:#0369a1,color:#fff,stroke-width:2px
+    classDef ctrl fill:#8b5cf6,stroke:#5b21b6,color:#fff,stroke-width:2px
+    classDef core fill:#10b981,stroke:#047857,color:#fff,stroke-width:2px
+    classDef disp fill:#f59e0b,stroke:#b45309,color:#111,stroke-width:2px
+    classDef alert fill:#ef4444,stroke:#991b1b,color:#fff,stroke-width:2px
+ 
+    class INPUT,OUT io
+    class CTRL,CLK ctrl
+    class SW,CD,LAP,CMP core
+    class DISP,DEC disp
+    class ALARM alert
 ```
  
-*Note: This is the preliminary architecture. Module interfaces and signal connections will be finalized during system design.*
-
+> [!NOTE]
+> This is the preliminary architecture. Module interfaces and signal connections will be f
 ---
 
  
@@ -87,7 +129,6 @@ The RTL implementation will be divided into independent modules.
 | 7-Segment Decoder  | Convert digit values into segment patterns   |
  
 ## 🔄 Development & Verification Workflow
- 
 Each module will be developed and verified independently before system integration.
  
 ```mermaid
@@ -107,6 +148,28 @@ flowchart TD
     A --> B --> C --> D --> E --> F --> G
     G -- No --> H --> D
     G -- Yes --> I --> J --> K
+ 
+    classDef build fill:#3b82f6,stroke:#1d4ed8,color:#fff,stroke-width:2px
+    classDef test fill:#8b5cf6,stroke:#5b21b6,color:#fff,stroke-width:2px
+    classDef check fill:#f59e0b,stroke:#b45309,color:#111,stroke-width:2px
+    classDef fix fill:#ef4444,stroke:#991b1b,color:#fff,stroke-width:2px
+    classDef done fill:#10b981,stroke:#047857,color:#fff,stroke-width:2px
+ 
+    class A,B,C build
+    class D,E,F test
+    class G check
+    class H fix
+    class I,J,K done
 ```
-
+ 
+### Verification Strategy
+ 
+- Individual module-level testbenches.
+- Normal operating condition verification.
+- Reset and boundary-condition testing.
+- Counter rollover and timing verification.
+- FSM transition verification.
+- Integrated system simulation.
+- GTKWave waveform inspection.
+ 
 ---
