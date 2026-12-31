@@ -1,0 +1,489 @@
+============================================================
+       PROGRAMMABLE DIGITAL STOPWATCH & COUNTDOWN TIMER
+                    PROJECT ROADMAP
+============================================================
+
+1. PROJECT OVERVIEW
+-------------------
+
+Project:
+Programmable Digital Stopwatch & Countdown Timer System
+
+Objective:
+Design and verify a modular digital stopwatch and countdown
+timer system using Verilog-2001.
+
+The system will support stopwatch operation, configurable
+countdown operation, latest-lap capture, an alarm, and a
+multiplexed four-digit seven-segment display controller.
+
+Development approach:
+- Simulation-first RTL development.
+- Modular hardware design.
+- Separate Verilog design and testbench files.
+- Functional verification using Icarus Verilog.
+- Waveform analysis using GTKWave.
+- FPGA-ready coding style, without physical FPGA deployment.
+
+
+2. TECHNOLOGY STACK
+-------------------
+
+Hardware Description Language : Verilog-2001
+Code Editor                   : Visual Studio Code
+Simulator                     : Icarus Verilog
+Waveform Viewer               : GTKWave
+Version Control               : Git
+Repository Hosting            : GitHub
+
+No physical FPGA board is required.
+
+
+3. FINAL SYSTEM SPECIFICATION
+-----------------------------
+
+A. STOPWATCH MODE
+
+The stopwatch will support:
+
+- Start counting from 00:00.
+- Pause the running stopwatch.
+- Resume from the paused value.
+- Reset the stopwatch to 00:00.
+- Capture the current time as a lap value.
+- Display the elapsed time in MM:SS format.
+
+Only the most recently captured lap value will be stored.
+
+The stopwatch range will be 00:00 to 99:59.
+After reaching 99:59, it will wrap around to 00:00.
+
+
+B. COUNTDOWN TIMER MODE
+
+The countdown timer will support:
+
+- Loading a configurable countdown value.
+- Starting the countdown.
+- Pausing the countdown.
+- Resuming from the paused value.
+- Resetting the countdown.
+- Stopping automatically at 00:00.
+- Generating an alarm when the countdown reaches zero.
+
+The countdown range will be 00:01 to 99:59.
+
+The alarm will remain active until the appropriate clear,
+reset, or mode-control operation is performed.
+
+
+C. DISPLAY SYSTEM
+
+The display subsystem will contain:
+
+- Four-digit seven-segment display interface.
+- MM:SS time representation.
+- Digit multiplexing controller.
+- BCD-to-seven-segment decoder.
+- Digit selection logic.
+- Segment output logic.
+
+The display controller will select one digit at a time
+and refresh the digits sequentially.
+
+Display signals will be verified through simulation waveforms.
+
+
+D. CONTROL INPUTS
+
+The system will use the following logical control inputs:
+
+CLK          : Main clock.
+RESET        : System reset.
+MODE         : Stopwatch / Countdown mode selection.
+START_PAUSE  : Start, pause, or resume operation.
+CLEAR        : Clear or reset the active timer operation.
+LAP          : Capture the current stopwatch value.
+LOAD         : Load the configured countdown value.
+
+Countdown preset data will also be supplied through the
+appropriate input interface.
+
+All controls will initially be driven through testbenches.
+Physical push-button circuits and button debouncing are
+outside the current project scope.
+
+
+4. DIGITAL SYSTEM ARCHITECTURE
+------------------------------
+
+The complete system will be divided into independent
+functional blocks.
+
+                    MAIN SYSTEM ARCHITECTURE
+
+                         +-------------+
+                         | Clock &     |
+                         | Reset       |
+                         +------+------+
+                                |
+                                v
+                         +-------------+
+                         | Control Unit|
+                         |    (FSM)    |
+                         +------+------+
+                                |
+                  +-------------+-------------+
+                  |                           |
+                  v                           v
+          +---------------+           +---------------+
+          |  Stopwatch    |           |  Countdown    |
+          |    Module     |           |    Module     |
+          +-------+-------+           +-------+-------+
+                  |                           |
+                  v                           +-------> Alarm
+          +---------------+
+          | Lap Capture   |
+          | Register      |
+          +-------+-------+
+                  |                           |
+                  +-------------+-------------+
+                                |
+                                v
+                         +-------------+
+                         | Display     |
+                         | Controller  |
+                         +------+------+
+                                |
+                                v
+                         +-------------+
+                         | BCD to      |
+                         | 7-Segment   |
+                         | Decoder     |
+                         +------+------+
+                                |
+                                v
+                         +-------------+
+                         | Four-Digit  |
+                         | Display     |
+                         | Outputs     |
+                         +-------------+
+
+
+5. RTL MODULE DEVELOPMENT ROADMAP
+---------------------------------
+
+Each module will have its own RTL source file and
+corresponding testbench file.
+
+PHASE 1: CLOCK AND TIMING GENERATION
+
+Module:
+- Clock Divider / One-Second Tick Generator
+
+Responsibilities:
+- Accept the main system clock.
+- Generate a one-second clock-enable pulse.
+- Provide the timing reference for stopwatch and countdown.
+- Support parameterized timing for faster simulation.
+
+Expected output:
+- One-second enable pulse (tick_1s).
+
+Verification:
+- Check pulse generation.
+- Check pulse frequency using simulation parameters.
+- Check reset behavior.
+
+
+PHASE 2: STOPWATCH MODULE
+
+Module:
+- Stopwatch
+
+Responsibilities:
+- Count elapsed time.
+- Support start, pause, and resume.
+- Reset to zero.
+- Count seconds and minutes correctly.
+- Wrap around after 99:59.
+
+Expected outputs:
+- Current minute value.
+- Current second value.
+
+Verification:
+- Start and counting.
+- Pause and resume.
+- Reset.
+- Seconds-to-minutes transition.
+- Maximum-value rollover.
+
+
+PHASE 3: COUNTDOWN TIMER MODULE
+
+Module:
+- Countdown Timer
+
+Responsibilities:
+- Accept a configurable preset value.
+- Load the preset.
+- Decrement once per second.
+- Support start, pause, and resume.
+- Stop at zero.
+- Generate an alarm condition.
+
+Expected outputs:
+- Remaining minute value.
+- Remaining second value.
+- Alarm signal.
+- Countdown completion status.
+
+Verification:
+- Loading preset.
+- Correct decrement operation.
+- Pause and resume.
+- Reset.
+- Zero detection.
+- Alarm generation and clearing.
+
+
+PHASE 4: LAP CAPTURE MODULE
+
+Module:
+- Lap Capture
+
+Responsibilities:
+- Capture the current stopwatch value.
+- Store the captured value in registers.
+- Preserve the stored value while the stopwatch continues.
+- Update the stored value when a new lap is captured.
+
+Expected output:
+- Most recently captured lap value.
+
+Verification:
+- Lap capture.
+- Value retention.
+- Updating the previous lap.
+- Reset behavior.
+
+
+PHASE 5: CONTROL UNIT
+
+Module:
+- Control Unit (FSM)
+
+Responsibilities:
+- Select stopwatch or countdown mode.
+- Control start, pause, and resume operations.
+- Generate appropriate control signals.
+- Coordinate timer operation.
+- Handle clear and reset operations.
+- Coordinate lap capture and countdown loading.
+
+Verification:
+- Mode selection.
+- State transitions.
+- Start/pause/resume sequences.
+- Reset and clear behavior.
+- Invalid or conflicting control sequences.
+
+
+PHASE 6: DISPLAY CONTROLLER
+
+Module:
+- Display Controller
+
+Responsibilities:
+- Select the appropriate time value for display.
+- Convert time digits into display data.
+- Generate digit-selection signals.
+- Multiplex the four display digits.
+- Refresh digits sequentially.
+
+Verification:
+- Correct digit selection.
+- Correct digit refresh sequence.
+- Stopwatch display data.
+- Countdown display data.
+- Lap display data when selected by the display logic.
+
+
+PHASE 7: SEVEN-SEGMENT DECODER
+
+Module:
+- BCD-to-Seven-Segment Decoder
+
+Responsibilities:
+- Accept a BCD digit.
+- Decode the input into seven-segment patterns.
+- Handle valid decimal digits.
+- Define output behavior for invalid BCD inputs.
+
+Verification:
+- Test digits 0 through 9.
+- Test invalid BCD inputs.
+- Verify segment patterns.
+
+
+PHASE 8: TOP-LEVEL SYSTEM INTEGRATION
+
+Module:
+- Top-Level Stopwatch and Countdown System
+
+Responsibilities:
+- Instantiate all required modules.
+- Connect clock and reset signals.
+- Connect the control unit to timer modules.
+- Connect timer outputs to lap and display logic.
+- Connect countdown completion to alarm logic.
+- Produce final display and alarm outputs.
+
+Verification:
+- Complete stopwatch operation.
+- Complete countdown operation.
+- Mode switching.
+- Lap capture during stopwatch operation.
+- Countdown alarm.
+- Reset and clear behavior.
+- Combined system operation.
+
+
+6. TESTING AND VERIFICATION STRATEGY
+------------------------------------
+
+Every RTL module will have an independent testbench.
+
+Testing will be performed in the following order:
+
+1. Module-level functional testing.
+2. Boundary-condition testing.
+3. Reset-condition testing.
+4. State-transition testing.
+5. Integration testing.
+6. Complete system simulation.
+
+Simulation tools:
+- Icarus Verilog for compilation and simulation.
+- GTKWave for waveform inspection.
+
+For each module:
+
+- Write the RTL source.
+- Write its testbench.
+- Compile the design.
+- Run the simulation.
+- Inspect the waveform.
+- Correct any issues.
+- Record successful verification evidence.
+
+The complete system will be tested after all modules
+are individually verified.
+
+
+7. PROJECT DOCUMENTATION
+------------------------
+
+The following documentation will be maintained:
+
+- System architecture.
+- Module descriptions.
+- Block diagrams.
+- Signal descriptions.
+- Simulation commands.
+- Verification results.
+- Important waveform screenshots.
+- Known limitations.
+
+Simulation evidence will be stored in:
+
+waveforms/
+docs/simulation-evidence/
+
+
+8. FINAL REPOSITORY STRUCTURE
+-----------------------------
+
+Verilog-Digital-Stopwatch-Timer/
+|
+|-- README.md
+|
+|-- docs/
+|   |-- architecture/
+|   |   |-- README.md
+|   |
+|   |-- block-diagrams/
+|   |
+|   |-- simulation-evidence/
+|
+|-- rtl/
+|   |-- clock/
+|   |-- stopwatch/
+|   |-- countdown/
+|   |-- lap/
+|   |-- control/
+|   |-- display/
+|
+|-- testbench/
+|   |-- clock/
+|   |-- stopwatch/
+|   |-- countdown/
+|   |-- lap/
+|   |-- control/
+|   |-- display/
+|
+|-- simulation/
+|
+|-- waveforms/
+|
+|-- .gitignore
+
+
+9. DEVELOPMENT RULES
+---------------------
+
+- Use Verilog-2001 syntax.
+- Keep RTL modules independent and reusable.
+- Use meaningful signal and module names.
+- Keep design files and testbench files separate.
+- Prefer synchronous sequential logic.
+- Use clock-enable pulses for timing operations.
+- Avoid unnecessary complexity.
+- Verify each module before integration.
+- Maintain simulation evidence.
+- Keep the GitHub repository organized.
+- Do not claim physical FPGA verification.
+
+Each development phase must be completed and verified
+before moving to the next phase.
+
+
+10. FINAL PROJECT DELIVERABLES
+------------------------------
+
+At completion, the repository will contain:
+
+- Complete modular Verilog RTL design.
+- Individual module testbenches.
+- Integrated system testbench.
+- Verified stopwatch functionality.
+- Verified countdown functionality.
+- Latest-lap capture functionality.
+- Countdown alarm functionality.
+- Four-digit multiplexed display logic.
+- Seven-segment decoder.
+- Simulation waveforms.
+- Architecture documentation.
+- Verification evidence.
+- Professional GitHub README.
+
+The final result will be a simulation-verified,
+modular, FPGA-ready Verilog digital system.
+
+Physical FPGA deployment is reserved for future work.
+
+
+============================================================
+                    END OF PROJECT ROADMAP
+============================================================
