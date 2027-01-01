@@ -255,17 +255,17 @@ gtkwave waveform.vcd
 
 ## 📈 Development Roadmap
  
-**Progress:** `██░░░░░░░░░░░` 2 of 13 milestones
+**Progress:** `██░░░░░░░░░░░` 9 of 13 milestones
  
 - [x] Repository initialization
 - [x] Project directory structure
-- [ ] System requirements and specifications
-- [ ] Detailed system architecture
-- [ ] Clock generation module
-- [ ] Stopwatch implementation
-- [ ] Countdown timer implementation
-- [ ] Lap capture implementation
-- [ ] Control unit and FSM
+- [x] System requirements and specifications
+- [x] Detailed system architecture
+- [x] Clock generation module
+- [x] Stopwatch implementation
+- [x] Countdown timer implementation
+- [x] Lap capture implementation
+- [x] Control unit and FSM
 - [ ] 7-segment display logic
 - [ ] Module-level verification
 - [ ] Complete system integration
