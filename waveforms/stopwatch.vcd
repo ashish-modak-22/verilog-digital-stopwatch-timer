@@ -1,0 +1,207 @@
+$date
+	Fri Jan  1 13:32:55 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_stopwatch $end
+$var wire 6 ! seconds [5:0] $end
+$var wire 7 " minutes [6:0] $end
+$var reg 1 # clear $end
+$var reg 1 $ clk $end
+$var reg 1 % enable $end
+$var reg 1 & reset $end
+$var reg 1 ' tick_1s $end
+$var integer 32 ( errors [31:0] $end
+$scope module DUT $end
+$var wire 1 # clear $end
+$var wire 1 $ clk $end
+$var wire 1 % enable $end
+$var wire 1 & reset $end
+$var wire 1 ' tick_1s $end
+$var reg 7 ) minutes [6:0] $end
+$var reg 6 * seconds [5:0] $end
+$upscope $end
+$scope task check_state $end
+$var reg 7 + expected_minutes [6:0] $end
+$var reg 6 , expected_seconds [5:0] $end
+$upscope $end
+$scope task generate_tick $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx ,
+bx +
+bx *
+bx )
+b0 (
+0'
+1&
+1%
+0$
+0#
+bx "
+bx !
+$end
+#5000
+b0 !
+b0 *
+b0 "
+b0 )
+1$
+#10000
+0$
+#15000
+1$
+#20000
+b0 ,
+b0 +
+0&
+0$
+#25000
+1$
+#30000
+1'
+0$
+#35000
+b1 !
+b1 *
+1$
+#40000
+0'
+0$
+#45000
+1$
+#50000
+1'
+0$
+#55000
+b10 !
+b10 *
+1$
+#60000
+0'
+0$
+#65000
+1$
+#70000
+1'
+0$
+#75000
+b11 !
+b11 *
+1$
+#80000
+0%
+b11 ,
+0'
+0$
+#85000
+1$
+#90000
+1'
+0$
+#95000
+1$
+#100000
+0'
+0$
+#105000
+1$
+#110000
+1'
+0$
+#115000
+1$
+#120000
+0'
+0$
+#125000
+1$
+#130000
+1'
+0$
+#135000
+1$
+#140000
+1%
+0'
+0$
+#145000
+1$
+#150000
+1'
+0$
+#155000
+b100 !
+b100 *
+1$
+#160000
+b100 ,
+0'
+0$
+#165000
+1$
+#170000
+1#
+0$
+#175000
+b0 !
+b0 *
+1$
+#180000
+b0 ,
+0#
+0$
+#185000
+1$
+#190000
+b111011 !
+b111011 *
+0$
+#195000
+1$
+#200000
+1'
+0$
+#205000
+b1 "
+b1 )
+b0 !
+b0 *
+1$
+#210000
+b1 +
+0'
+0$
+#215000
+1$
+#220000
+b111011 !
+b111011 *
+b1100011 "
+b1100011 )
+0$
+#225000
+1$
+#230000
+1'
+0$
+#235000
+b0 "
+b0 )
+b0 !
+b0 *
+1$
+#240000
+b0 +
+0'
+0$
