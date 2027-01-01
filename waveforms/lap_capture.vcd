@@ -1,0 +1,118 @@
+$date
+	Fri Jan  1 21:31:59 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_lap_capture $end
+$var wire 6 ! lap_seconds [5:0] $end
+$var wire 7 " lap_minutes [6:0] $end
+$var reg 1 # clear $end
+$var reg 1 $ clk $end
+$var reg 1 % lap_capture $end
+$var reg 1 & reset $end
+$var reg 7 ' stopwatch_minutes [6:0] $end
+$var reg 6 ( stopwatch_seconds [5:0] $end
+$var integer 32 ) errors [31:0] $end
+$scope module DUT $end
+$var wire 1 # clear $end
+$var wire 1 $ clk $end
+$var wire 1 % lap_capture $end
+$var wire 1 & reset $end
+$var wire 7 * stopwatch_minutes [6:0] $end
+$var wire 6 + stopwatch_seconds [5:0] $end
+$var reg 7 , lap_minutes [6:0] $end
+$var reg 6 - lap_seconds [5:0] $end
+$upscope $end
+$scope task check_lap $end
+$var reg 7 . expected_minutes [6:0] $end
+$var reg 6 / expected_seconds [5:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+bx /
+bx .
+bx -
+bx ,
+b0 +
+b0 *
+b0 )
+b0 (
+b0 '
+1&
+0%
+0$
+0#
+bx "
+bx !
+$end
+#5000
+b0 !
+b0 -
+b0 "
+b0 ,
+1$
+#10000
+0$
+#15000
+1$
+#16000
+b0 /
+b0 .
+0&
+#20000
+1%
+b10001 (
+b10001 +
+0$
+#25000
+b10001 !
+b10001 -
+1$
+#26000
+b10001 /
+0%
+#30000
+b11001 (
+b11001 +
+0$
+#35000
+1$
+#40000
+1%
+b1010 (
+b1010 +
+b1 '
+b1 *
+0$
+#45000
+b1010 !
+b1010 -
+b1 "
+b1 ,
+1$
+#46000
+b1010 /
+b1 .
+0%
+#50000
+1#
+0$
+#55000
+b0 !
+b0 -
+b0 "
+b0 ,
+1$
+#56000
+b0 /
+b0 .
+0#
