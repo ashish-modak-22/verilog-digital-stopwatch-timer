@@ -42,6 +42,12 @@ README
 This project is a **stopwatch and programmable countdown timer** built from small, independent Verilog modules. A finite state machine (FSM) decides what the system is doing, counters keep the time, and a multiplexed four-digit seven-segment interface shows it in **MM:SS** format.
  
 It is **simulation-first**: you need no FPGA board, only free tools.
+
+### Screenshots
+ 
+![Project screenshot 1](screenshots/Screenshot 2027-01-02 215407.png)
+  
+---
  
 ---
 
