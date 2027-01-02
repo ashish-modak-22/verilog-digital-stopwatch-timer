@@ -1,14 +1,14 @@
-# ⏱️Programmable Digital Stopwatch & Countdown Timer System 
-
-<p align="center">  
-  <strong> A Modular Digital System Designed Using Verilog HDL</strong> 
+README
+ · MD
+<h1 align="center">⏱️ Programmable Digital Stopwatch &amp; Countdown Timer</h1>
+ 
+<p align="center"><strong>A modular digital system designed in Verilog HDL and verified by simulation</strong></p>
+ 
 <p align="center">
-  
-<p align="center"> 
-  <img src="https://img.shields.io/badge/HDL-Verilog--2001-blue?style=for-the-badge" />  
- <img src="https://img.shields.io/badge/Simulation-Icarus%20Verilog-orange?style=for-the-badge" />  
- <img src="https://img.shields.io/badge/Waveform-GTKWave-green?style=for-the-badge" />   
-<img src="https://img.shields.io/badge/Status-In%20Development-yellow?style=for-the-badge" /> 
+  <img src="https://img.shields.io/badge/HDL-Verilog--2001-blue?style=for-the-badge" alt="Verilog-2001" />
+  <img src="https://img.shields.io/badge/Simulation-Icarus%20Verilog-orange?style=for-the-badge" alt="Icarus Verilog" />
+  <img src="https://img.shields.io/badge/Waveform-GTKWave-green?style=for-the-badge" alt="GTKWave" />
+  <img src="https://img.shields.io/badge/RTL%20Modules-8-purple?style=for-the-badge" alt="8 RTL modules" />
 </p>
 
 ---
