@@ -257,3 +257,64 @@ stateDiagram-v2
 **Input priority:** `stop` wins over everything else. While counting down, `countdown_done` wins over `pause`.
  
 ---
+
+### 4. `stopwatch`
+ 
+**Purpose:** counts elapsed time.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk`, `reset`, `clear` | in | 1 | Clock, reset, clear |
+| `enable` | in | 1 | From the FSM |
+| `tick_1s` | in | 1 | Time base |
+| `minutes` | out | 7 | 0 to 99 |
+| `seconds` | out | 6 | 0 to 59 |
+ 
+**Priority:** `reset` → `clear` → count (`enable && tick_1s`).
+ 
+```mermaid
+flowchart TD
+    T["enable and tick_1s"] --> S{"seconds = 59?"}
+    S -->|No| A["seconds + 1"]
+    S -->|Yes| B["seconds = 0"] --> M{"minutes = 99?"}
+    M -->|No| C["minutes + 1"]
+    M -->|Yes| D["minutes = 0"]
+```
+ 
+> [!NOTE]
+> `stop` returns the FSM to idle but keeps the displayed time. Starting again continues from it. Use `clear` to begin from 00:00.
+ 
+---
+ 
+### 5. `countdown_timer`
+ 
+**Purpose:** counts down from a preset and raises the alarm at zero.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk`, `reset`, `clear` | in | 1 | Clock, reset, clear |
+| `load` | in | 1 | Loads the preset |
+| `enable`, `tick_1s` | in | 1 | Count control |
+| `preset_minutes` | in | 7 | Preset minutes |
+| `preset_seconds` | in | 6 | Preset seconds |
+| `minutes`, `seconds` | out | 7, 6 | Time remaining |
+| `alarm` | out | 1 | Alarm flag |
+| `done` | out | 1 | Completion flag sent to the FSM |
+ 
+**Priority:** `reset` → `clear` → `load` → count (`enable && tick_1s && !done`).
+ 
+```mermaid
+flowchart TD
+    T["Count tick"] --> A{"00:01?"}
+    A -->|Yes| B["00:00<br/>done = 1, alarm = 1"]
+    A -->|No| C{"seconds = 0?"}
+    C -->|Yes| D["seconds = 59<br/>minutes - 1"]
+    C -->|No| E["seconds - 1"]
+```
+ 
+Loading `00:00` sets `done` and `alarm` immediately. Both flags stay set until `reset`, `clear` or a new non-zero `load`; `acknowledge` does not clear them.
+ 
+> [!WARNING]
+> Load a preset **before** starting a countdown. Starting from 00:00 after `reset` or `clear` makes the counter wrap to 127:59.
+ 
+---
