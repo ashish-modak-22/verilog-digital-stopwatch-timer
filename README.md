@@ -112,3 +112,73 @@ flowchart LR
 ```
  
 The user inputs `clear`, `countdown_load`, `preset_*`, `lap_request` and `show_lap` go directly to the datapath, not through the FSM. The clock and `reset` reach every sequential block.
+
+### Module hierarchy
+ 
+```mermaid
+flowchart TD
+    TOP["stopwatch_timer_system"]
+    TOP --> A["clock_unit<br/>clock_tick_generator"]
+    TOP --> B["control_unit_inst<br/>control_unit"]
+    TOP --> C["stopwatch_inst<br/>stopwatch"]
+    TOP --> D["countdown_inst<br/>countdown_timer"]
+    TOP --> E["lap_inst<br/>lap_capture"]
+    TOP --> F["display_inst<br/>display_controller"]
+    TOP --> G["decoder_inst<br/>seven_segment_decoder"]
+```
+ 
+---
+ 
+## 🧩 RTL Modules
+ 
+| # | Module | File | Logic type |
+|:-:|---|---|---|
+| 1 | [`stopwatch_timer_system`](#1-stopwatch_timer_system-top-level) | `rtl/stopwatch_timer_system.v` | Structural |
+| 2 | [`clock_tick_generator`](#2-clock_tick_generator) | `rtl/clock/clock_tick_generator.v` | Sequential |
+| 3 | [`control_unit`](#3-control_unit) | `rtl/control/control_unit.v` | FSM |
+| 4 | [`stopwatch`](#4-stopwatch) | `rtl/stopwatch/stopwatch.v` | Sequential |
+| 5 | [`countdown_timer`](#5-countdown_timer) | `rtl/countdown/countdown_timer.v` | Sequential |
+| 6 | [`lap_capture`](#6-lap_capture) | `rtl/lap/lap_capture.v` | Sequential |
+| 7 | [`display_controller`](#7-display_controller) | `rtl/display/display_controller.v` | Sequential + combinational |
+| 8 | [`seven_segment_decoder`](#8-seven_segment_decoder) | `rtl/display/seven_segment_decoder.v` | Combinational |
+ 
+---
+ 
+### 1. `stopwatch_timer_system` (top level)
+ 
+**Purpose:** connects all other modules and chooses which time is displayed.
+ 
+**Parameter:** `CLK_FREQ_HZ` (default `50000000`), the input clock frequency.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk` | in | 1 | System clock |
+| `reset` | in | 1 | Synchronous reset of the whole system |
+| `clear` | in | 1 | Zeroes stopwatch, countdown and lap values |
+| `start` | in | 1 | Starts the selected mode from idle |
+| `mode_select` | in | 1 | 0 = stopwatch, 1 = countdown |
+| `pause`, `resume`, `stop` | in | 1 | Run control |
+| `acknowledge` | in | 1 | Leaves the complete state |
+| `countdown_load` | in | 1 | Loads the preset |
+| `preset_minutes` | in | 7 | Countdown minutes |
+| `preset_seconds` | in | 6 | Countdown seconds (use 0 to 59) |
+| `lap_request` | in | 1 | Captures a lap |
+| `show_lap` | in | 1 | Displays the stored lap |
+| `segment` | out | 7 | Segments `{a,b,c,d,e,f,g}`, active low |
+| `digit_select` | out | 2 | Index of the scanned digit |
+| `digit_value` | out | 4 | Value of the scanned digit |
+| `digit_enable` | out | 4 | Digit enables, active low |
+| `alarm` | out | 1 | Countdown finished |
+| `system_complete` | out | 1 | FSM is in `COMPLETE` |
+ 
+**Display priority**
+ 
+```mermaid
+flowchart TD
+    A{"show_lap?"} -->|Yes| L["Lap time"]
+    A -->|No| B{"mode_select?"}
+    B -->|1| C["Countdown time"]
+    B -->|0| S["Stopwatch time"]
+```
+ 
+---
