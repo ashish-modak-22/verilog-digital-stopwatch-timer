@@ -1,0 +1,780 @@
+$date
+	Sat Jan  2 19:57:14 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_stopwatch_timer_system $end
+$var wire 1 ! system_complete $end
+$var wire 7 " segment [6:0] $end
+$var wire 4 # digit_value [3:0] $end
+$var wire 2 $ digit_select [1:0] $end
+$var wire 4 % digit_enable [3:0] $end
+$var wire 1 & alarm $end
+$var reg 1 ' acknowledge $end
+$var reg 1 ( clear $end
+$var reg 1 ) clk $end
+$var reg 1 * countdown_load $end
+$var reg 1 + lap_request $end
+$var reg 1 , mode_select $end
+$var reg 1 - pause $end
+$var reg 7 . preset_minutes [6:0] $end
+$var reg 6 / preset_seconds [5:0] $end
+$var reg 1 0 reset $end
+$var reg 1 1 resume $end
+$var reg 1 2 show_lap $end
+$var reg 1 3 start $end
+$var reg 1 4 stop $end
+$scope function expected_segment $end
+$var reg 4 5 value [3:0] $end
+$upscope $end
+$scope module dut $end
+$var wire 1 ' acknowledge $end
+$var wire 1 ( clear $end
+$var wire 1 ) clk $end
+$var wire 1 * countdown_load $end
+$var wire 1 + lap_request $end
+$var wire 1 , mode_select $end
+$var wire 1 - pause $end
+$var wire 7 6 preset_minutes [6:0] $end
+$var wire 6 7 preset_seconds [5:0] $end
+$var wire 1 0 reset $end
+$var wire 1 1 resume $end
+$var wire 1 2 show_lap $end
+$var wire 1 3 start $end
+$var wire 1 4 stop $end
+$var wire 1 8 tick_1s $end
+$var wire 1 ! system_complete $end
+$var wire 6 9 stopwatch_seconds [5:0] $end
+$var wire 7 : stopwatch_minutes [6:0] $end
+$var wire 1 ; stopwatch_enable $end
+$var wire 7 < segment [6:0] $end
+$var wire 6 = lap_seconds [5:0] $end
+$var wire 7 > lap_minutes [6:0] $end
+$var wire 1 ? lap_enable $end
+$var wire 4 @ digit_value [3:0] $end
+$var wire 2 A digit_select [1:0] $end
+$var wire 4 B digit_enable [3:0] $end
+$var wire 6 C countdown_seconds [5:0] $end
+$var wire 7 D countdown_minutes [6:0] $end
+$var wire 1 E countdown_enable $end
+$var wire 1 F countdown_done $end
+$var wire 1 & alarm $end
+$var parameter 32 G CLK_FREQ_HZ $end
+$var reg 7 H display_minutes [6:0] $end
+$var reg 6 I display_seconds [5:0] $end
+$scope module clock_unit $end
+$var wire 1 ) clk $end
+$var wire 1 0 reset $end
+$var parameter 32 J CLK_FREQ_HZ $end
+$var reg 32 K counter [31:0] $end
+$var reg 1 8 tick_1s $end
+$upscope $end
+$scope module control_unit_inst $end
+$var wire 1 ' acknowledge $end
+$var wire 1 ) clk $end
+$var wire 1 , mode_select $end
+$var wire 1 - pause $end
+$var wire 1 0 reset $end
+$var wire 1 1 resume $end
+$var wire 1 3 start $end
+$var wire 1 4 stop $end
+$var wire 1 F countdown_done $end
+$var parameter 3 L COMPLETE $end
+$var parameter 3 M COUNTDOWN_PAUSE $end
+$var parameter 3 N COUNTDOWN_RUN $end
+$var parameter 3 O IDLE $end
+$var parameter 3 P STOPWATCH_PAUSE $end
+$var parameter 3 Q STOPWATCH_RUN $end
+$var reg 1 E countdown_enable $end
+$var reg 3 R current_state [2:0] $end
+$var reg 1 ? lap_enable $end
+$var reg 3 S next_state [2:0] $end
+$var reg 1 ; stopwatch_enable $end
+$var reg 1 ! system_complete $end
+$upscope $end
+$scope module countdown_inst $end
+$var wire 1 ( clear $end
+$var wire 1 ) clk $end
+$var wire 1 E enable $end
+$var wire 1 * load $end
+$var wire 7 T preset_minutes [6:0] $end
+$var wire 6 U preset_seconds [5:0] $end
+$var wire 1 0 reset $end
+$var wire 1 8 tick_1s $end
+$var reg 1 & alarm $end
+$var reg 1 F done $end
+$var reg 7 V minutes [6:0] $end
+$var reg 6 W seconds [5:0] $end
+$upscope $end
+$scope module decoder_inst $end
+$var wire 4 X digit_value [3:0] $end
+$var reg 7 Y segment [6:0] $end
+$upscope $end
+$scope module display_inst $end
+$var wire 1 ) clk $end
+$var wire 7 Z minutes [6:0] $end
+$var wire 1 0 reset $end
+$var wire 6 [ seconds [5:0] $end
+$var reg 4 \ digit_enable [3:0] $end
+$var reg 2 ] digit_select [1:0] $end
+$var reg 4 ^ digit_value [3:0] $end
+$upscope $end
+$scope module lap_inst $end
+$var wire 1 ( clear $end
+$var wire 1 ) clk $end
+$var wire 1 _ lap_capture $end
+$var wire 1 0 reset $end
+$var wire 6 ` stopwatch_seconds [5:0] $end
+$var wire 7 a stopwatch_minutes [6:0] $end
+$var reg 7 b lap_minutes [6:0] $end
+$var reg 6 c lap_seconds [5:0] $end
+$upscope $end
+$scope module stopwatch_inst $end
+$var wire 1 ( clear $end
+$var wire 1 ) clk $end
+$var wire 1 ; enable $end
+$var wire 1 0 reset $end
+$var wire 1 8 tick_1s $end
+$var reg 7 d minutes [6:0] $end
+$var reg 6 e seconds [5:0] $end
+$upscope $end
+$upscope $end
+$scope task wait_tick $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1 Q
+b10 P
+b0 O
+b11 N
+b100 M
+b101 L
+b100 J
+b100 G
+$end
+#0
+$dumpvars
+bx e
+bx d
+bx c
+bx b
+bx a
+bx `
+0_
+bx ^
+bx ]
+bx \
+bx [
+bx Z
+bx Y
+bx X
+bx W
+bx V
+b0 U
+b0 T
+b0 S
+bx R
+bx K
+bx I
+bx H
+xF
+xE
+bx D
+bx C
+bx B
+bx A
+bx @
+x?
+bx >
+bx =
+bx <
+x;
+bx :
+bx 9
+x8
+b0 7
+b0 6
+bx 5
+04
+03
+02
+01
+10
+b0 /
+b0 .
+0-
+0,
+0+
+0*
+0)
+0(
+0'
+x&
+bx %
+bx $
+bx #
+bx "
+x!
+$end
+#5000
+b1 "
+b1 <
+b1 Y
+b0 #
+b0 @
+b0 X
+b0 ^
+0!
+0?
+0E
+0;
+b0 I
+b0 [
+b0 H
+b0 Z
+b1110 %
+b1110 B
+b1110 \
+08
+b0 K
+b0 R
+b0 9
+b0 `
+b0 e
+b0 :
+b0 a
+b0 d
+0F
+0&
+b0 C
+b0 W
+b0 D
+b0 V
+b0 =
+b0 c
+b0 >
+b0 b
+b0 $
+b0 A
+b0 ]
+1)
+#10000
+0)
+#15000
+1)
+#20000
+0)
+#25000
+1)
+#26000
+00
+#30000
+b1 S
+13
+0)
+#35000
+b1101 %
+b1101 B
+b1101 \
+1?
+1;
+b1 $
+b1 A
+b1 ]
+b1 R
+b1 K
+1)
+#40000
+03
+0)
+#45000
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b10 $
+b10 A
+b10 ]
+1)
+#50000
+0)
+#55000
+b111 %
+b111 B
+b111 \
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#60000
+0)
+#65000
+b1110 %
+b1110 B
+b1110 \
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#70000
+0)
+#75000
+b1101 %
+b1101 B
+b1101 \
+b1 I
+b1 [
+b1 $
+b1 A
+b1 ]
+b1 9
+b1 `
+b1 e
+08
+b1 K
+1)
+#80000
+b10 S
+1-
+0)
+#85000
+0?
+0;
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b10 R
+b10 $
+b10 A
+b10 ]
+1)
+#90000
+0-
+0)
+#95000
+b1001111 "
+b1001111 <
+b1001111 Y
+b111 %
+b111 B
+b111 \
+b1 #
+b1 @
+b1 X
+b1 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#100000
+0)
+#105000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#110000
+0)
+#115000
+b1101 %
+b1101 B
+b1101 \
+b1 $
+b1 A
+b1 ]
+08
+b1 K
+1)
+#120000
+b1 S
+11
+0)
+#125000
+1?
+1;
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b1 R
+b10 $
+b10 A
+b10 ]
+1)
+#130000
+01
+0)
+#135000
+b1001111 "
+b1001111 <
+b1001111 Y
+b111 %
+b111 B
+b111 \
+b1 #
+b1 @
+b1 X
+b1 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#140000
+0)
+#145000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#150000
+0)
+#155000
+b1101 %
+b1101 B
+b1101 \
+b10 I
+b10 [
+b1 $
+b1 A
+b1 ]
+b10 9
+b10 `
+b10 e
+08
+b1 K
+1)
+#160000
+1_
+1+
+0)
+#165000
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b10 =
+b10 c
+b10 $
+b10 A
+b10 ]
+1)
+#170000
+0_
+0+
+0)
+#175000
+b10010 "
+b10010 <
+b10010 Y
+b111 %
+b111 B
+b111 \
+b10 #
+b10 @
+b10 X
+b10 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#180000
+0)
+#185000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#190000
+0)
+#195000
+b1101 %
+b1101 B
+b1101 \
+b11 I
+b11 [
+b1 $
+b1 A
+b1 ]
+b11 9
+b11 `
+b11 e
+08
+b1 K
+1)
+#200000
+b0 S
+14
+0)
+#205000
+0?
+0;
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b0 R
+b10 $
+b10 A
+b10 ]
+1)
+#210000
+04
+0)
+#215000
+b110 "
+b110 <
+b110 Y
+b111 %
+b111 B
+b111 \
+b11 #
+b11 @
+b11 X
+b11 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#220000
+1*
+b10 /
+b10 7
+b10 U
+0)
+#225000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b10 C
+b10 W
+b0 $
+b0 A
+b0 ]
+1)
+#230000
+0*
+0)
+#235000
+b1101 %
+b1101 B
+b1101 \
+b1 $
+b1 A
+b1 ]
+08
+b1 K
+1)
+#240000
+b11 S
+b10 I
+b10 [
+13
+1,
+0)
+#245000
+1E
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b11 R
+b10 $
+b10 A
+b10 ]
+1)
+#250000
+03
+0)
+#255000
+b10010 "
+b10010 <
+b10010 Y
+b111 %
+b111 B
+b111 \
+b10 #
+b10 @
+b10 X
+b10 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#260000
+0)
+#265000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#270000
+0)
+#275000
+b1101 %
+b1101 B
+b1101 \
+b1 I
+b1 [
+b1 $
+b1 A
+b1 ]
+b1 C
+b1 W
+08
+b1 K
+1)
+#280000
+0)
+#285000
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b10 $
+b10 A
+b10 ]
+1)
+#290000
+0)
+#295000
+b1001111 "
+b1001111 <
+b1001111 Y
+b111 %
+b111 B
+b111 \
+b1 #
+b1 @
+b1 X
+b1 ^
+b11 $
+b11 A
+b11 ]
+b11 K
+1)
+#300000
+0)
+#305000
+b1 "
+b1 <
+b1 Y
+b1110 %
+b1110 B
+b1110 \
+b0 #
+b0 @
+b0 X
+b0 ^
+18
+b0 K
+b0 $
+b0 A
+b0 ]
+1)
+#310000
+0)
+#315000
+b1101 %
+b1101 B
+b1101 \
+b101 S
+b0 I
+b0 [
+b1 $
+b1 A
+b1 ]
+1&
+1F
+b0 C
+b0 W
+08
+b1 K
+1)
+#320000
+0)
+#325000
+1!
+0E
+b1011 %
+b1011 B
+b1011 \
+b10 K
+b101 R
+b10 $
+b10 A
+b10 ]
+1)
+#327000
+b0 5
