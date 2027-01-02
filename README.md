@@ -45,7 +45,7 @@ It is **simulation-first**: you need no FPGA board, only free tools.
 
 ### Screenshots
  
-![Project screenshot 1](screenshots/Screenshot 2027-01-02 215407.png)
+![Project screenshot 1](screenshots/sc1.png)
   
 ---
  
