@@ -13,6 +13,17 @@
 
 ---
 
+<p align="center">
+  <a href="#-overview">Overview</a> •
+  <a href="#️-system-architecture">Architecture</a> •
+  <a href="#-rtl-modules">RTL Modules</a> •
+  <a href="#-getting-started">Getting Started</a> •
+  <a href="#-verification">Verification</a> •
+  <a href="#-known-limitations">Limitations</a>
+</p>
+
+---
+
 ## 📌 Overview
 
 The **Programmable Digital Stopwatch & Countdown Timer System** is a modular digital hardware design project developed using **Verilog HDL (Verilog-2001)**.
