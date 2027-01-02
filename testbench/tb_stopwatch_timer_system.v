@@ -70,22 +70,15 @@ module tb_stopwatch_timer_system;
     always #5 clk = ~clk;
 
 
-    // Task: Wait for one-second tick
-    task wait_tick;
-        begin
-            @(posedge dut.tick_1s);
-            @(posedge clk);
-            #1;
-        end
-    endtask
-
-
-    // Task: Check Seven-Segment Decoder
+    // Expected Seven-Segment Pattern
     function [6:0] expected_segment;
+
         input [3:0] value;
 
         begin
+
             case (value)
+
                 0: expected_segment = 7'b0000001;
                 1: expected_segment = 7'b1001111;
                 2: expected_segment = 7'b0010010;
@@ -98,10 +91,64 @@ module tb_stopwatch_timer_system;
                 9: expected_segment = 7'b0000100;
 
                 default: expected_segment = 7'b1111111;
+
             endcase
+
         end
 
     endfunction
+
+
+    // Task: Wait for One-Second Tick
+     task wait_tick;
+      begin
+        wait (dut.tick_1s == 1'b1);
+        @(posedge clk);
+        #1;
+    end
+  endtask
+
+
+    // Task: Verify Selected Display Digit
+    task check_display_digit;
+
+        input [1:0] selected_digit;
+        input [3:0] expected_value;
+
+        begin
+
+            wait (digit_select == selected_digit);
+            #1;
+
+            if (digit_value === expected_value &&
+                segment === expected_segment(expected_value))
+
+                $display(
+                    "PASSED: Display digit %b, value %0d",
+                    selected_digit,
+                    expected_value
+                );
+
+            else begin
+
+                $display(
+                    "FAILED: Display digit %b | Expected %0d | Actual %0d",
+                    selected_digit,
+                    expected_value,
+                    digit_value
+                );
+
+                $display(
+                    "Expected segment = %b | Actual segment = %b",
+                    expected_segment(expected_value),
+                    segment
+                );
+
+            end
+
+        end
+
+    endtask
 
 
     // Main Test Sequence
@@ -136,7 +183,9 @@ module tb_stopwatch_timer_system;
         reset = 0;
 
         if (dut.stopwatch_minutes == 0 &&
-            dut.stopwatch_seconds == 0)
+            dut.stopwatch_seconds == 0 &&
+            dut.control_unit_inst.current_state == 3'b000)
+
             $display("TEST 1 PASSED: System reset");
 
         else
@@ -153,7 +202,10 @@ module tb_stopwatch_timer_system;
 
         wait_tick;
 
-        if (dut.stopwatch_seconds == 1)
+        if (dut.stopwatch_seconds == 1 &&
+            dut.control_unit_inst.current_state == 3'b001 &&
+            dut.stopwatch_enable == 1)
+
             $display("TEST 2 PASSED: Stopwatch started");
 
         else
@@ -169,7 +221,10 @@ module tb_stopwatch_timer_system;
 
         wait_tick;
 
-        if (dut.stopwatch_seconds == 1)
+        if (dut.stopwatch_seconds == 1 &&
+            dut.control_unit_inst.current_state == 3'b010 &&
+            dut.stopwatch_enable == 0)
+
             $display("TEST 3 PASSED: Stopwatch paused");
 
         else
@@ -185,7 +240,9 @@ module tb_stopwatch_timer_system;
 
         wait_tick;
 
-        if (dut.stopwatch_seconds == 2)
+        if (dut.stopwatch_seconds == 2 &&
+            dut.control_unit_inst.current_state == 3'b001)
+
             $display("TEST 4 PASSED: Stopwatch resumed");
 
         else
@@ -206,32 +263,48 @@ module tb_stopwatch_timer_system;
             $display("TEST 5 FAILED: Lap captured");
 
 
-        // Check that lap remains unchanged
+        // TEST 6: Lap Retention
         wait_tick;
 
         if (dut.stopwatch_seconds == 3 &&
             dut.lap_seconds == 2)
+
             $display("TEST 6 PASSED: Lap value retained");
 
         else
             $display("TEST 6 FAILED: Lap value retained");
 
 
-        // TEST 7: Stop Stopwatch
+        // TEST 7: Display Captured Lap
+        show_lap = 1;
+
+        check_display_digit(2'b00, 4'd0);
+        check_display_digit(2'b01, 4'd0);
+        check_display_digit(2'b10, 4'd0);
+        check_display_digit(2'b11, 4'd2);
+
+        show_lap = 0;
+
+        $display("TEST 7 FINISHED: Lap display verification");
+
+
+        // TEST 8: Stop Stopwatch
         @(negedge clk);
         stop = 1;
 
         @(negedge clk);
         stop = 0;
 
-        if (dut.stopwatch_enable == 0)
-            $display("TEST 7 PASSED: Stopwatch stopped");
+        if (dut.stopwatch_enable == 0 &&
+            dut.control_unit_inst.current_state == 3'b000)
+
+            $display("TEST 8 PASSED: Stopwatch stopped");
 
         else
-            $display("TEST 7 FAILED: Stopwatch stopped");
+            $display("TEST 8 FAILED: Stopwatch stopped");
 
 
-        // TEST 8: Load Countdown Preset
+        // TEST 9: Load Countdown Preset
         @(negedge clk);
 
         preset_minutes = 0;
@@ -242,13 +315,13 @@ module tb_stopwatch_timer_system;
         countdown_load = 0;
 
         if (dut.countdown_seconds == 2)
-            $display("TEST 8 PASSED: Countdown preset loaded");
+            $display("TEST 9 PASSED: Countdown preset loaded");
 
         else
-            $display("TEST 8 FAILED: Countdown preset loaded");
+            $display("TEST 9 FAILED: Countdown preset loaded");
 
 
-        // TEST 9: Start Countdown
+        // TEST 10: Start Countdown
         @(negedge clk);
         mode_select = 1;
         start = 1;
@@ -258,53 +331,67 @@ module tb_stopwatch_timer_system;
 
         wait_tick;
 
-        if (dut.countdown_seconds == 1)
-            $display("TEST 9 PASSED: Countdown started");
+        $display("--------------------------------");
+        $display("TEST 10 DEBUG INFORMATION");
+        $display("Countdown Minutes = %0d", dut.countdown_minutes);
+        $display("Countdown Seconds = %0d", dut.countdown_seconds);
+        $display("FSM State         = %b",
+         dut.control_unit_inst.current_state);
+        $display("Countdown Enable  = %b", dut.countdown_enable);
+        $display("Countdown Done    = %b", dut.countdown_done);
+        $display("--------------------------------");
+
+        if (dut.countdown_seconds == 1 &&
+          dut.control_unit_inst.current_state == 3'b011 &&
+          dut.countdown_enable == 1)
+
+            $display("TEST 10 PASSED: Countdown started");
 
         else
-            $display("TEST 9 FAILED: Countdown started");
+            $display("TEST 10 FAILED: Countdown started");
+
+              // TEST 11: Countdown Completion
+              wait_tick;
+
+              if (dut.countdown_seconds == 0 &&
+                  alarm == 1 &&
+                  dut.countdown_done == 1)
+
+                  $display("TEST 11 PASSED: Countdown completed");
+
+              else
+                  $display("TEST 11 FAILED: Countdown completed");
 
 
-        // TEST 10: Countdown Completion
-        wait_tick;
-
-        if (dut.countdown_seconds == 0 &&
-            alarm == 1)
-            $display("TEST 10 PASSED: Countdown completed");
-
-        else
-            $display("TEST 10 FAILED: Countdown completed");
-
-
-        // TEST 11: FSM Completion State
+        // TEST 12: FSM Completion State
         wait (system_complete == 1);
         #1;
 
-        if (system_complete == 1)
-            $display("TEST 11 PASSED: FSM entered COMPLETE");
+        if (dut.control_unit_inst.current_state == 3'b101 &&
+            system_complete == 1)
+
+            $display("TEST 12 PASSED: FSM entered COMPLETE");
 
         else
-            $display("TEST 11 FAILED: FSM entered COMPLETE");
+            $display("TEST 12 FAILED: FSM entered COMPLETE");
 
 
-        // TEST 12: Display Decoder Connection
-        #1;
+        // TEST 13: Countdown Display
+        check_display_digit(2'b00, 4'd0);
+        check_display_digit(2'b01, 4'd0);
+        check_display_digit(2'b10, 4'd0);
+        check_display_digit(2'b11, 4'd0);
 
-        if (segment === expected_segment(digit_value))
-            $display("TEST 12 PASSED: Display decoder connected");
-
-        else
-            $display("TEST 12 FAILED: Display decoder connected");
+        $display("TEST 13 FINISHED: Countdown display verification");
 
 
         // Simulation Finished
-        $display("--------------------------------");
-        $display("SYSTEM INTEGRATION TEST FINISHED");
-        $display("--------------------------------");
+        $display("----------------------------------------");
+        $display("IMPROVED SYSTEM INTEGRATION TEST FINISHED");
+        $display("----------------------------------------");
 
         $finish;
 
     end
 
 endmodule
-
