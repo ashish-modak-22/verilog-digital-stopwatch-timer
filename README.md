@@ -182,3 +182,78 @@ flowchart TD
 ```
  
 ---
+
+ 
+### 2. `clock_tick_generator`
+ 
+**Purpose:** produces `tick_1s`, a pulse one clock cycle wide, once every `CLK_FREQ_HZ` cycles.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk` | in | 1 | System clock |
+| `reset` | in | 1 | Clears the counter and tick |
+| `tick_1s` | out | 1 | One-cycle enable pulse |
+ 
+**How it works:** a 32-bit counter counts from 0 to `CLK_FREQ_HZ - 1`, then wraps and raises the tick.
+ 
+```verilog
+if (counter == CLK_FREQ_HZ - 1) begin
+    counter <= 0;
+    tick_1s <= 1;
+end
+```
+ 
+> [!TIP]
+> The tick is used as a **clock enable**, so every register stays on one clock. Override the parameter with a small number to make simulations fast.
+ 
+---
+ 
+### 3. `control_unit`
+ 
+**Purpose:** the brain of the system. It turns button inputs into enable signals.
+ 
+| Port | Dir | Description |
+|---|:-:|---|
+| `clk`, `reset` | in | Clock and synchronous reset |
+| `start`, `mode_select` | in | Start request and mode |
+| `pause`, `resume`, `stop` | in | Run control |
+| `countdown_done` | in | From the countdown timer |
+| `acknowledge` | in | Confirms completion |
+| `stopwatch_enable` | out | Lets the stopwatch count |
+| `countdown_enable` | out | Lets the countdown count |
+| `lap_enable` | out | Permits lap capture |
+| `system_complete` | out | Countdown has completed |
+ 
+**State diagram**
+ 
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> STOPWATCH_RUN: start, mode 0
+    IDLE --> COUNTDOWN_RUN: start, mode 1
+    STOPWATCH_RUN --> STOPWATCH_PAUSE: pause
+    STOPWATCH_PAUSE --> STOPWATCH_RUN: resume
+    STOPWATCH_RUN --> IDLE: stop
+    STOPWATCH_PAUSE --> IDLE: stop
+    COUNTDOWN_RUN --> COUNTDOWN_PAUSE: pause
+    COUNTDOWN_PAUSE --> COUNTDOWN_RUN: resume
+    COUNTDOWN_RUN --> COMPLETE: countdown_done
+    COUNTDOWN_RUN --> IDLE: stop
+    COUNTDOWN_PAUSE --> IDLE: stop
+    COMPLETE --> IDLE: acknowledge
+```
+ 
+| State | Code | Active output |
+|---|:-:|---|
+| `IDLE` | `000` | none |
+| `STOPWATCH_RUN` | `001` | `stopwatch_enable`, `lap_enable` |
+| `STOPWATCH_PAUSE` | `010` | none |
+| `COUNTDOWN_RUN` | `011` | `countdown_enable` |
+| `COUNTDOWN_PAUSE` | `100` | none |
+| `COMPLETE` | `101` | `system_complete` |
+ 
+**Design style:** three blocks (state register, next-state logic, output logic). Default assignments prevent unintended latches. It is a Moore machine, because outputs depend only on the state.
+ 
+**Input priority:** `stop` wins over everything else. While counting down, `countdown_done` wins over `pause`.
+ 
+---
