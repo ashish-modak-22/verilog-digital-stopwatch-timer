@@ -509,3 +509,75 @@ vvp simulation/seven_segment_test
 </details>
  
 ---
+
+## ✅ Verification
+ 
+Each module has its own testbench, and the top level has an integration test.
+ 
+```mermaid
+flowchart LR
+    A["RTL design"] --> B["Testbench"] --> C["iverilog"] --> D["vvp"] --> E["GTKWave"]
+    E --> F{"Correct?"}
+    F -->|No| A
+    F -->|Yes| G["System integration"]
+```
+ 
+| Testbench | Verifies |
+|---|---|
+| `tb_clock_tick_generator` | Tick generation |
+| `tb_control_unit` | FSM transitions |
+| `tb_stopwatch` | Counting and clearing |
+| `tb_countdown_timer` | Loading, counting and alarm |
+| `tb_lap_capture` | Capture and clear |
+| `tb_display_controller` | Digit scanning |
+| `tb_seven_segment_decoder` | Patterns for all 16 inputs (inspect the output) |
+| `tb_stopwatch_timer_system` | Integrated behaviour |
+ 
+---
+ 
+## 🌍 Real-World Applications
+ 
+The same building blocks appear in sports timers, laboratory interval timers, kitchen and microwave timers, examination countdowns, and industrial process timing.
+ 
+---
+ 
+## ⚠ Known Limitations
+ 
+- **Countdown from 00:00:** starting without a loaded preset wraps to 127:59.
+- **Alarm:** stays high after `acknowledge` until `clear`, `reset` or a new load.
+- **Preset range:** values are not checked. Seconds above 59 are accepted, and minutes above 99 show only the last two digits.
+- **Buttons:** there is no synchroniser or debouncer, which real hardware needs.
+- **Display refresh:** scanning at the full clock rate is too fast for a physical display; add a refresh divider.
+- **Tick phase:** the tick generator runs continuously, so the first second after start or resume can be short.
+- **Hardware:** verified in simulation only; not synthesised or tested on an FPGA.
+ 
+---
+ 
+## 🔮 Future Scope
+ 
+- [ ] Fix the countdown underflow and clear the alarm on acknowledge
+- [ ] Add input synchronisers and debouncing
+- [ ] Add a display refresh divider
+- [ ] Store multiple laps
+- [ ] Make all testbenches fully self-checking
+- [ ] Synthesise and test on an FPGA board
+ 
+---
+ 
+## 🤝 Contributing
+ 
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Make your change and run the testbenches.
+4. Commit, push and open a pull request.
+ 
+---
+ 
+## 👤 Author
+ 
+**ASHISH MODAK**
+GitHub: [@ashish-modak-22](https://github.com/ashish-modak-22)
+ 
+<p align="center"><b>Designed with Verilog HDL | Simulated with Icarus Verilog | Verified with GTKWave</b><br/>⭐ Star this repository if it helps you learn.</p>
+
+---
