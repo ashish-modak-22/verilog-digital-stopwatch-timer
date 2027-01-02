@@ -385,3 +385,66 @@ The scan counter advances on **every clock cycle**.
 Values 10 to 15 blank the display (`1111111`).
  
 ---
+
+## 🎮 How to Operate the System
+ 
+Inputs are sampled on the rising clock edge. `mode_select` and `show_lap` are levels; pulse the other controls.
+ 
+| Task | Steps |
+|---|---|
+| Run the stopwatch | `mode_select = 0`, pulse `start` |
+| Save and view a lap | Pulse `lap_request` while running, then set `show_lap = 1` |
+| Run a countdown | Set presets, pulse `countdown_load`, set `mode_select = 1`, pulse `start` |
+| Finish a countdown | Pulse `acknowledge`, then `clear` to silence the alarm |
+ 
+### Countdown sequence
+ 
+```mermaid
+sequenceDiagram
+    actor User
+    participant FSM as control_unit
+    participant CD as countdown_timer
+    User->>CD: preset + countdown_load
+    User->>FSM: start (mode_select = 1)
+    FSM->>CD: countdown_enable
+    loop Every tick_1s
+        CD->>CD: Decrement time
+    end
+    CD-->>FSM: countdown_done
+    CD-->>User: alarm
+    FSM-->>User: system_complete
+    User->>FSM: acknowledge
+    User->>CD: clear
+```
+ 
+---
+ 
+## 📁 Repository Structure
+ 
+```text
+Verilog-stopwatch-countdown-timer/
+├── docs/                  # Roadmap and documentation folders
+├── rtl/                   # Design source
+│   ├── clock/
+│   ├── control/
+│   ├── countdown/
+│   ├── display/
+│   ├── lap/
+│   ├── stopwatch/
+│   └── stopwatch_timer_system.v
+├── testbench/             # One per module, plus the system test
+├── simulation/            # Compiled simulation files
+├── waveforms/             # VCD waveform dumps
+└── README.md
+```
+ 
+---
+ 
+## 🚀 Getting Started
+ 
+### Prerequisites
+ 
+- [Git](https://git-scm.com/)
+- [Icarus Verilog](https://steveicarus.github.io/iverilog/)
+- [GTKWave](https://gtkwave.sourceforge.net/)
+- [Visual Studio Code](https://code.visualstudio.com/) (optional)
