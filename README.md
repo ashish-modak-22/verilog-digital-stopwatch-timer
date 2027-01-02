@@ -448,3 +448,64 @@ Verilog-stopwatch-countdown-timer/
 - [Icarus Verilog](https://steveicarus.github.io/iverilog/)
 - [GTKWave](https://gtkwave.sourceforge.net/)
 - [Visual Studio Code](https://code.visualstudio.com/) (optional)
+
+### Clone
+ 
+```bash
+git clone https://github.com/ashish-modak-22/Verilog-stopwatch-countdown-timer.git
+cd Verilog-stopwatch-countdown-timer
+```
+ 
+Check the tools:
+ 
+```bash
+iverilog -V
+vvp -V
+```
+ 
+### Run the full system test
+ 
+Run all commands from the project root, because the testbenches write to `waveforms/`.
+ 
+```bash
+iverilog -g2001 -o simulation/system_test rtl/stopwatch_timer_system.v rtl/clock/clock_tick_generator.v rtl/control/control_unit.v rtl/stopwatch/stopwatch.v rtl/countdown/countdown_timer.v rtl/lap/lap_capture.v rtl/display/display_controller.v rtl/display/seven_segment_decoder.v testbench/tb_stopwatch_timer_system.v
+vvp simulation/system_test
+gtkwave waveforms/stopwatch_timer_system.vcd
+```
+ 
+<details>
+<summary><b>Run each module test separately</b></summary>
+ 
+```bash
+# Clock tick generator
+iverilog -g2001 -o simulation/clock_tick_test rtl/clock/clock_tick_generator.v testbench/clock/tb_clock_tick_generator.v
+vvp simulation/clock_tick_test
+ 
+# Control unit
+iverilog -g2001 -o simulation/control_test rtl/control/control_unit.v testbench/control/tb_control_unit.v
+vvp simulation/control_test
+ 
+# Stopwatch
+iverilog -g2001 -o simulation/stopwatch_test rtl/stopwatch/stopwatch.v testbench/stopwatch/tb_stopwatch.v
+vvp simulation/stopwatch_test
+ 
+# Countdown timer
+iverilog -g2001 -o simulation/countdown_test rtl/countdown/countdown_timer.v testbench/countdown/tb_countdown_timer.v
+vvp simulation/countdown_test
+ 
+# Lap capture
+iverilog -g2001 -o simulation/lap_test rtl/lap/lap_capture.v testbench/lap/tb_lap_capture.v
+vvp simulation/lap_test
+ 
+# Display controller
+iverilog -g2001 -o simulation/display_test rtl/display/display_controller.v testbench/display/tb_display_controller.v
+vvp simulation/display_test
+ 
+# Seven-segment decoder
+iverilog -g2001 -o simulation/seven_segment_test rtl/display/seven_segment_decoder.v testbench/display/tb_seven_segment_decoder.v
+vvp simulation/seven_segment_test
+```
+ 
+</details>
+ 
+---
