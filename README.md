@@ -318,3 +318,70 @@ Loading `00:00` sets `done` and `alarm` immediately. Both flags stay set until `
 > Load a preset **before** starting a countdown. Starting from 00:00 after `reset` or `clear` makes the counter wrap to 127:59.
  
 ---
+
+### 6. `lap_capture`
+ 
+**Purpose:** a register that takes a snapshot of the stopwatch.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk`, `reset`, `clear` | in | 1 | Clock, reset, clear |
+| `lap_capture` | in | 1 | Capture strobe |
+| `stopwatch_minutes`, `stopwatch_seconds` | in | 7, 6 | Live time |
+| `lap_minutes`, `lap_seconds` | out | 7, 6 | Stored time |
+ 
+In the top level the strobe is `lap_request && lap_enable`, so laps are captured only while the stopwatch runs. Each capture overwrites the previous one, and the stopwatch keeps counting.
+ 
+---
+ 
+### 7. `display_controller`
+ 
+**Purpose:** drives four digits through shared segment lines by selecting one digit at a time.
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `clk`, `reset` | in | 1 | Clock and reset |
+| `minutes`, `seconds` | in | 7, 6 | Time to show |
+| `digit_select` | out | 2 | Scan counter |
+| `digit_value` | out | 4 | Selected decimal digit |
+| `digit_enable` | out | 4 | Active-low enable |
+ 
+| `digit_select` | Digit | `digit_value` | `digit_enable` |
+|:-:|---|---|:-:|
+| `00` | Minutes tens | `(minutes/10) % 10` | `1110` |
+| `01` | Minutes units | `minutes % 10` | `1101` |
+| `10` | Seconds tens | `(seconds/10) % 10` | `1011` |
+| `11` | Seconds units | `seconds % 10` | `0111` |
+ 
+The scan counter advances on **every clock cycle**.
+ 
+---
+ 
+### 8. `seven_segment_decoder`
+ 
+**Purpose:** converts a digit into a segment pattern. It is purely combinational and **active low** (0 turns a segment on).
+ 
+| Port | Dir | Width | Description |
+|---|:-:|:-:|---|
+| `digit_value` | in | 4 | Digit 0 to 9 |
+| `segment` | out | 7 | `{a,b,c,d,e,f,g}` |
+ 
+```text
+     ─a─
+   f│   │b
+     ─g─
+   e│   │c
+     ─d─
+```
+ 
+| Digit | `segment` | Digit | `segment` |
+|:-:|:-:|:-:|:-:|
+| 0 | `0000001` | 5 | `0100100` |
+| 1 | `1001111` | 6 | `0100000` |
+| 2 | `0010010` | 7 | `0001111` |
+| 3 | `0000110` | 8 | `0000000` |
+| 4 | `1001100` | 9 | `0000100` |
+ 
+Values 10 to 15 blank the display (`1111111`).
+ 
+---
